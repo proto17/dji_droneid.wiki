@@ -94,4 +94,7 @@ That is a DroneID burst!
 The important information that we need now is when does the burst start, and how long does it stay active.  Handily, `baudline` gives us tools for doing just that.  Right click in the main window and select `measure` -> `system` and select `delta selected`, then go to the same menu again and select `cursor time`.  
 
 By default the windows might be absolutely tiny.  If they are, click on one of them and press the up arrow until they are the correct size
+
 ![image](https://user-images.githubusercontent.com/4240543/162875585-14dcbacd-0f9b-4de2-8af9-28892c2a4c13.png)
+
+![image](https://user-images.githubusercontent.com/4240543/162875639-5b26e9e1-1b0c-4a6e-ae8a-5d7e42557355.png)
