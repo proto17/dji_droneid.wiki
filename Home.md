@@ -44,11 +44,12 @@ Unfortunately for me, `gr-fosphor` was not playing nice with my computer when ru
 ![image](https://user-images.githubusercontent.com/4240543/162871929-e17b73fc-2e7b-4475-9133-92a9c5c1ec70.png)
 
 Some things of note about the graph:
-- The sample rate is twice the required rate
-- The output file is going to `/dev/shm`
--- 
 
-Using that graph I was able to collect several frames
+The sample rate is twice the required rate to make the recording as accurate as possible.  When trying to reverse engineer a signal, it's best to record at the highest sampling rate you reasonably can so long as you don't have to sacrifice dynamic range (ie. drop to a lower sample size)
+
+The output file is going to `/dev/shm`.  You need to be able to write the samples to a file as fast as they are coming in.  As mentioned earlier, the data rates involved in recording high sample rate signals can be a bit too much for a normal hard drive.  So, to ensure that disk IO does not cause samples to be dropped, `/dev/shm` is used as it maps directly to RAM without having to touch the hard drive.  If you have a sufficiently fast NVMe drive, and the OS isn't using it actively, then you can try that too.  Do be aware that if you fill `/dev/shm` up, your OS might start doing strange things as some applications (Google Chrome for example) use `/dev/shm` to store temporary files.
+
+So, using that graph I was able to collect several frames with the files stored in `/dev/shm`.
 
 [2] https://github.com/osmocom/gr-osmosdr
 [3] https://github.com/osmocom/gr-fosphor
