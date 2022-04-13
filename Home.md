@@ -226,4 +226,10 @@ One other piece of knowledge about OFDM symbols: They are very commonly a power 
 
 This isn't *always* the case, but a power of two means that a Fast Fourier Transform (FFT) can be used instead of a Discreet Fourier Transform (DFT) - the latter being more computationally expensive.
 
-Taking a look at the samples in the plot from earlier we can roughly calculate the number of samples in each symbol.  This symmetrical symbol will be the easiest to work with since the boundaries of the symbol are more obvious than the others.  Looking at the MATLAB plot we can see that the left-most sample in the white box is about `7,700` and the right most is about `9,760`.  The difference of the two being `2,060` which is *very* close to `2048` which is a power of 2 (`2^11`)
+Taking a look at the samples in the plot from earlier we can roughly calculate the number of samples in each symbol.  This symmetrical symbol will be the easiest to work with since the boundaries of the symbol are more obvious than the others.  Looking at the MATLAB plot we can see that the left-most sample in the white box is about `7,700` and the right most is about `9,760`.  The difference of the two being `2,060` which is *very* close to `2048` which is a power of 2 (`2^11`).
+
+These numbers were determined by moving the mouse in the plot and looking at the bottom left at the `X` axis coordinate for the left and right sides of the white box (the one that wasn't colored).
+
+This means that the FFT size is almost certainly `2,048` samples.  The cyclic prefix length is a little harder to guess as it doesn't need to be any specific multiple.  Thankfully we know that the signal supposedly follows LTE, so that value is known.
+
+Assuming for a moment that the cyclic prefix length is not known, there are ways to find it.  You can take advantage of the fact that the cyclic prefix is a repeat of the last `N` samples of the OFDM symbol.  You can use autocorrelation over a range of samples and values of `N` to figure out which value of `N` ends up with the highest correlation score.  It's a little out of scope here as we know that the signal follows *some* of the LTE spec.
