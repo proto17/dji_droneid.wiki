@@ -205,7 +205,20 @@ This is where the DSP is going to get a bit heavier :)
 
 We know ahead of time that this is an OFDM system.  That means that there are going to be `symbols` that consist of some number of samples, and a `cyclic prefix` that comes before each `symbol`.  While it's not important to understand *why* there is a cyclic prefix, or *why* OFDM is used.  Just the following:
 - The cyclic prefix is nothing but a copy of the last `N` samples of the `symbol`.  It's literally copy pasting the last `N` samples of the OFDM `symbol` and prepending them to the `symbol`
+
 As an example, if the OFDM `symbol` is 512 samples long, and the cyclic prefix is `16`, then the resulting full OFDM `symbol` is `512 + 16` or `528` samples long.
+
 You can actually *see* this in the plot from earlier.  If you look closely about 1/3 of the way into the burst you will see that one chunk of time looks like it's symmetrical:
-![image](https://user-images.githubusercontent.com/4240543/163083273-993f4b44-d0ca-42b3-9588-7129ba375953.png)
-The image above is zoomed into the symmetrical part.  
+
+![image](https://user-images.githubusercontent.com/4240543/163083816-56613c43-a863-4e13-b7c8-d96edab014a9.png)
+
+The image above is zoomed into the symmetrical part.  For illustrative purposes I have drawn colored boxes over the areas that are not a part of the OFDM symbol + cyclic prefix
+
+![image](https://user-images.githubusercontent.com/4240543/163085057-fc7e146e-0265-46e3-8620-fb83525d53e6.png)
+
+This should look somewhat asymmetrical, like something was added to the beginning (because it was!).  Below I have highlighted the cyclic prefix in a different color.
+
+![image](https://user-images.githubusercontent.com/4240543/163085309-3b59b0ad-2214-43ac-b654-63cf46c3a7cb.png)
+
+You should now be able to see that the newly highlighted samples look a *lot* like the last few samples that aren't highlighted.  This feature is almost always present in OFDM systems, but isn't always this obvious.
+
