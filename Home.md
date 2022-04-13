@@ -264,5 +264,7 @@ For the next symbol the cyclic prefix length should be 160, so we need to subtra
 
 ![image](https://user-images.githubusercontent.com/4240543/163089256-8a6ebdf9-6ee9-4665-8b68-b8213c91ca6e.png)
 
+NOTE: The screenshots aren't putting the mouse cursor where it actually is.  In the screenshots the cursor is several pixels to the left of where it truly is.  While it may look like the cursor is before the burst, it isn't actually!
+
 And that brings us back to the very beginning of the burst!  We can assume that a rough starting sample for the burst is `976`.  We will have to refine this value further in order to demodulate, but it's a starting point, and validates the expected cyclic prefix and FFT size assumptions.
 
