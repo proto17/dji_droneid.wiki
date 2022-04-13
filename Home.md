@@ -198,3 +198,14 @@ plot(10 * log10(abs(samples).^2));
 [4] https://github.com/gnuradio/gnuradio/blob/main/gr-utils/octave/read_complex_binary.m
 
 [5] https://github.com/proto17/dji_droneid/blob/main/matlab/read_complex_floats.m
+
+# Timing Offset Estimation
+
+This is where the DSP is going to get a bit heavier :)
+
+We know ahead of time that this is an OFDM system.  That means that there are going to be `symbols` that consist of some number of samples, and a `cyclic prefix` that comes before each `symbol`.  While it's not important to understand *why* there is a cyclic prefix, or *why* OFDM is used.  Just the following:
+- The cyclic prefix is nothing but a copy of the last `N` samples of the `symbol`.  It's literally copy pasting the last `N` samples of the OFDM `symbol` and prepending them to the `symbol`
+As an example, if the OFDM `symbol` is 512 samples long, and the cyclic prefix is `16`, then the resulting full OFDM `symbol` is `512 + 16` or `528` samples long.
+You can actually *see* this in the plot from earlier.  If you look closely about 1/3 of the way into the burst you will see that one chunk of time looks like it's symmetrical:
+![image](https://user-images.githubusercontent.com/4240543/163083273-993f4b44-d0ca-42b3-9588-7129ba375953.png)
+The image above is zoomed into the symmetrical part.  
