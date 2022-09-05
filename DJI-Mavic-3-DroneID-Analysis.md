@@ -10,7 +10,11 @@ Step one here is to load the collected samples into MATLAB.  I was provided a co
 clear all;
 
 burst = read_complex('collect.fc32', 0, Inf, 'single');
-figure(1); plot(10 * log10(abs(burst).^2)); title('Orig Time Domain dB');
+figure(1); 
+plot(10 * log10(abs(burst).^2)); 
+title('Orig Time Domain dB');
+xlabel('Sample Index');
+ylabel('Power (dB)');
 ```
 
 The code above produces:
@@ -23,7 +27,11 @@ The image above shows that there are now 4 ZC sequences, and it looks like they 
 clear all;
 
 burst = read_complex('collect.fc32', 0, Inf, 'single');
-figure(1); plot(10 * log10(abs(burst).^2)); title('Orig Time Domain dB');
+figure(1); 
+plot(10 * log10(abs(burst).^2)); 
+title('Orig Time Domain dB');
+xlabel('Sample Index');
+ylabel('Power (dB)');
 
 %% Define constants
 sample_rate = 15.36e6;
@@ -46,6 +54,8 @@ zc_600_xcorr_results = normalized_xcorr_fast(burst, zc_600_samples_td);
 figure(2);
 plot(abs(zc_600_xcorr_results));
 title('ZC Root Index 600 XCorr Scores');
+xlabel('Starting Sample Index');
+ylabel('Normalized Correlation Score');
 ```
 
 Running the code above shows that the root index 600 sequences are still present
