@@ -93,8 +93,13 @@ xlabel('Starting Sample Index');
 ylabel('Normalized Correlation Score');
 
 %% Brute force for root index(es) of the other sequence(s)
+
+% Attempt to find root indices from 1 to 700 inclusive
 zc_search_scores = zeros(1, 700);
 for root_idx = 1:length(zc_search_scores)
+    % Calculate the ZC sequence for the current root index, remove the
+    % middle element, map to FFT bins, and convert to time domain (no
+    % cyclic prefix)
     zc = reshape(exp(-1j * pi * root_idx * (0:600) .* (1:601) / 601), [], 1);
     zc(301) = [];
 
@@ -103,19 +108,26 @@ for root_idx = 1:length(zc_search_scores)
 
     zc_samples_td = ifft(fftshift(zc_samples_fd));
     
+    % Search for the time domain version of the ZC sequence throughout the
+    % entire burst
     xcorr_results = abs(normalized_xcorr_fast(burst, zc_samples_td));
     
+    % Save off just the highest correlation value.  This will not say how
+    % many of each ZC sequence root index are present, but that will be
+    % handled later
     [value, ~] = max(xcorr_results);
     zc_search_scores(root_idx) = value;
     
+    % This search will take quite a while, so print out some information
+    % about how far into the search the script is.
     if (mod(root_idx, 100) == 0)
         fprintf(1, '%d\n', root_idx);
     end
 end
 
+% Plot the search results
 figure(3);
 plot(zc_search_scores);
 title('Root Index Search Results');
 xlabel('Root Index');
-ylabel('Normalized Correlation Score');
 ```
