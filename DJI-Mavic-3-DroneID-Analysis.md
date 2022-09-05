@@ -20,5 +20,19 @@ The code above produces:
 The image above shows that there are now 4 ZC sequences, and it looks like they are both repeated.  The two on the right appear to be the same root 600 sequences from the DJI Mini 2, and the ones on the left look a lot like the root 147 sequences, but the structure is harder to see.  So, to test the theory, first look for the root 600 sequence:
 
 ```matlab
+% Few required constants
+sample_rate = 15.36e6;
+carrier_spacing = 15e3;
+fft_size = sample_rate / carrier_spacing;
+data_carrier_indices = get_data_carrier_indices(sample_rate);
 
+%% Create the root index 600 ZC sequence for time domain correlation
+% Create the frequency domain ZC sequence with root 600 and remove the middle sample
+zc_600 = reshape(exp(-1j * pi * 600 * (0:600) .* (1:601) / 601), [], 1);
+zc_600(301) = [];
+
+zc_600_samples_fd = zeros(fft_size, 1);
+zc_600_samples_fd(data_carrier_indices) = zc_600;
+
+zc_600_samples_td = ifft(fftshift(zc_600_samples_fd));
 ```
