@@ -131,3 +131,7 @@ plot(zc_search_scores);
 title('Root Index Search Results');
 xlabel('Root Index');
 ```
+
+The code above will produce the following new plot
+
+![zc_brute_force](https://user-images.githubusercontent.com/4240543/188516713-ac28d6fe-0296-4eb5-aefc-776ea0fe27ec.svg)
