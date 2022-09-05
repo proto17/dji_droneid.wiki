@@ -56,3 +56,66 @@ The indices of the sequences are 7354 and 8450.  Looking at where the suspected 
 
 ![zc_600_time_domain_indices](https://user-images.githubusercontent.com/4240543/188515788-145f3be9-c225-4d31-9abf-ebed45ff5ac4.svg)
 
+That leaves the other sequence.  Assuming for a moment that it's not going to be the same, how about brute forcing for the sequence?
+
+```matlab
+clear all;
+
+burst = read_complex('collect.fc32', 0, Inf, 'single');
+figure(1); 
+plot(10 * log10(abs(burst).^2)); 
+title('Orig Time Domain dB');
+xlabel('Sample Index');
+ylabel('Power (dB)');
+
+%% Define constants
+sample_rate = 15.36e6;
+carrier_spacing = 15e3;
+fft_size = sample_rate / carrier_spacing;
+data_carrier_indices = get_data_carrier_indices(sample_rate);
+
+%% Create the root index 600 ZC sequence for time domain correlation
+% Create the frequency domain ZC sequence with root 600 and remove the middle sample
+zc_600 = reshape(exp(-1j * pi * 600 * (0:600) .* (1:601) / 601), [], 1);
+zc_600(301) = [];
+
+zc_600_samples_fd = zeros(fft_size, 1);
+zc_600_samples_fd(data_carrier_indices) = zc_600;
+
+zc_600_samples_td = ifft(fftshift(zc_600_samples_fd));
+
+%% Correlate for the root index 600 ZC sequence
+zc_600_xcorr_results = normalized_xcorr_fast(burst, zc_600_samples_td);
+figure(2);
+plot(abs(zc_600_xcorr_results));
+title('ZC Root Index 600 XCorr Scores');
+xlabel('Starting Sample Index');
+ylabel('Normalized Correlation Score');
+
+%% Brute force for root index(es) of the other sequence(s)
+zc_search_scores = zeros(1, 700);
+for root_idx = 1:length(zc_search_scores)
+    zc = reshape(exp(-1j * pi * root_idx * (0:600) .* (1:601) / 601), [], 1);
+    zc(301) = [];
+
+    zc_samples_fd = zeros(fft_size, 1);
+    zc_samples_fd(data_carrier_indices) = zc;
+
+    zc_samples_td = ifft(fftshift(zc_samples_fd));
+    
+    xcorr_results = abs(normalized_xcorr_fast(burst, zc_samples_td));
+    
+    [value, ~] = max(xcorr_results);
+    zc_search_scores(root_idx) = value;
+    
+    if (mod(root_idx, 100) == 0)
+        fprintf(1, '%d\n', root_idx);
+    end
+end
+
+figure(3);
+plot(zc_search_scores);
+title('Root Index Search Results');
+xlabel('Root Index');
+ylabel('Normalized Correlation Score');
+```
