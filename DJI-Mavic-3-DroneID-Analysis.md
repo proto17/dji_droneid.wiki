@@ -21,7 +21,10 @@ The code above produces:
 
 ![mavic_3_time_domain](https://user-images.githubusercontent.com/4240543/188513696-a7d5c3b5-76c1-4beb-88c9-59f31e19bddb.svg)
 
-The image above shows that there are now 4 ZC sequences, and it looks like they are both repeated.  The two on the right appear to be the same root 600 sequences from the DJI Mini 2, and the ones on the left look a lot like the root 147 sequences, but the structure is harder to see.  So, to test the theory, first look for the root 600 sequence:
+The image above shows that there are now 4 ZC sequences, and it looks like they are both repeated.  The two on the right appear to be the same root 600 sequences from the DJI Mini 2, and the ones on the left look a lot like the root 147 sequences, but the structure is harder to see. 
+
+# ZC Sequences
+To test the theory above, first look for the root 600 sequence:
 
 ```matlab
 clear all;
@@ -248,3 +251,5 @@ The brute forcing of the ZC sequence was commented out since it's no longer need
 The two highest peaks are 5162 and 6258.  Using the FFT size of 1024 (sample rate of 15.36e6 / carrier spacing 15e3) the locations of the sequences can be validated:
 
 If the first sequence starts at 5162, the next should be `cyclic_prefix + fft_size` away.  Assuming that the short cyclic prefix is being used, that's `72 + 1024` which means the start of the second instance of the 385 root index should be at `5162 + 72 + 1024` which is `6258`.  So far so good.  Now, the time domain shows that the first root index 600 starts at sample offset 7354.  Doing the same addition to the second root 385 sequence would put the first root 600 sequence at `6258 + 1024 + 72` or `7354`.  And finally, the second root 600 sequence should start at `7354 + 1024 + 72` or `8450`.  So, all of the starting indices work out perfectly!
+
+# Data Symbols
