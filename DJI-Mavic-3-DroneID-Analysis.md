@@ -253,3 +253,7 @@ The two highest peaks are 5162 and 6258.  Using the FFT size of 1024 (sample rat
 If the first sequence starts at 5162, the next should be `cyclic_prefix + fft_size` away.  Assuming that the short cyclic prefix is being used, that's `72 + 1024` which means the start of the second instance of the 385 root index should be at `5162 + 72 + 1024` which is `6258`.  So far so good.  Now, the time domain shows that the first root index 600 starts at sample offset 7354.  Doing the same addition to the second root 385 sequence would put the first root 600 sequence at `6258 + 1024 + 72` or `7354`.  And finally, the second root 600 sequence should start at `7354 + 1024 + 72` or `8450`.  So, all of the starting indices work out perfectly!
 
 # Data Symbols
+
+Since there are 4 ZC sequences in total, that leaves what appears to be 6 data OFDM symbols.  Handily, that's exactly what the DJI Mini 2 uses!
+
+This concludes the initial look at the Mavic 3 DroneID signal.  The next part requires a fair amount of time as it gets into STO, CFO, symbol extraction, and equalization.  All of which are a pain =\
