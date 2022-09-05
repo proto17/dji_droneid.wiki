@@ -20,7 +20,12 @@ The code above produces:
 The image above shows that there are now 4 ZC sequences, and it looks like they are both repeated.  The two on the right appear to be the same root 600 sequences from the DJI Mini 2, and the ones on the left look a lot like the root 147 sequences, but the structure is harder to see.  So, to test the theory, first look for the root 600 sequence:
 
 ```matlab
-% Few required constants
+clear all;
+
+burst = read_complex('collect.fc32', 0, Inf, 'single');
+figure(1); plot(10 * log10(abs(burst).^2)); title('Orig Time Domain dB');
+
+%% Define constants
 sample_rate = 15.36e6;
 carrier_spacing = 15e3;
 fft_size = sample_rate / carrier_spacing;
@@ -35,4 +40,19 @@ zc_600_samples_fd = zeros(fft_size, 1);
 zc_600_samples_fd(data_carrier_indices) = zc_600;
 
 zc_600_samples_td = ifft(fftshift(zc_600_samples_fd));
+
+%% Correlate for the root index 600 ZC sequence
+zc_600_xcorr_results = normalized_xcorr_fast(burst, zc_600_samples_td);
+figure(2);
+plot(abs(zc_600_xcorr_results));
+title('ZC Root Index 600 XCorr Scores');
 ```
+
+Running the code above shows that the root index 600 sequences are still present
+
+![zc_600_xcorr_results](https://user-images.githubusercontent.com/4240543/188515686-fc17a436-83fd-4ea4-a309-a6d1b79bd908.svg)
+
+The indices of the sequences are 7354 and 8450.  Looking at where the suspected root 600 sequences start in the time domain shows that the second two are almost certainly root 600 sequences.
+
+![zc_600_time_domain_indices](https://user-images.githubusercontent.com/4240543/188515788-145f3be9-c225-4d31-9abf-ebed45ff5ac4.svg)
+
