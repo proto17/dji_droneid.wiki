@@ -56,7 +56,7 @@ The indices of the sequences are 7354 and 8450.  Looking at where the suspected 
 
 ![zc_600_time_domain_indices](https://user-images.githubusercontent.com/4240543/188515788-145f3be9-c225-4d31-9abf-ebed45ff5ac4.svg)
 
-That leaves the other sequence.  Assuming for a moment that it's not going to be the same, how about brute forcing for the sequence?
+That leaves the other sequence.  Assuming for a moment that it's not going to be the same, how about brute forcing for the sequence?  **WARNING: THIS WILL TAKE A LOT OF CPU POWER TO RUN!!**
 
 ```matlab
 clear all;
